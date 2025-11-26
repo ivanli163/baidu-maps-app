@@ -1,0 +1,17 @@
+name = "baidu-maps-proxy"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# 环境变量配置
+[env.production]
+name = "baidu-maps-proxy-prod"
+
+[env.staging]
+name = "baidu-maps-proxy-staging"
+
+# KV存储配置（可选，用于缓存）
+# 如果不需要 KV 存储，可以注释掉以下配置
+# [[kv_namespaces]]
+# binding = "CACHE_KV"
+# id = "your-kv-namespace-id"
+# preview_id = "your-preview-kv-namespace-id"
