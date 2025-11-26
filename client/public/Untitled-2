@@ -1,0 +1,72 @@
+[首页](https://lbsyun.baidu.com/)
+[为什么选择百度地图](https://lbsyun.baidu.com/products/advantage?active=service)
+没有match的答案？试试对话大模型
+- [智能客服](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+
+
+- [常见问题](https://lbsyun.baidu.com/faq/search)
+
+
+- [渠道代理](https://lbsyun.baidu.com/solutions/channelagent)
+
+
+- [公众号二维码](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+
+
+- [联系电话
+400-099-8998
+在线时段：工作日 8:00 - 21:00](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+
+- Import CopyCreated with Sketch.回到顶部
+
+
+
+[智能客服](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+[常见问题](https://lbsyun.baidu.com/faq/search)
+[渠道代理](https://lbsyun.baidu.com/solutions/channelagent)
+[公众号二维码](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+[联系电话
+400-099-8998
+在线时段：工作日 8:00 - 21:00](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+400-099-8998
+所有文档
+
+#### 地点检索
+[服务概览](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi)
+快速开始
+[使用准备](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi/prepare)
+[开始使用](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi/use)
+接口文档
+服务功能
+[行政区划区域检索](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi/district)
+[多边形区域检索](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi/polygon)
+[圆形区域检索](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi/circle)
+[地点详情检索](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi/detail)
+[地点输入提示](https://lbsyun.baidu.com/faq/api?title=webapi/place-suggestion-api)
+进阶能力
+[获取POI图片](https://lbsyun.baidu.com/faq/api?title=webapi/place-poiImg)
+[获取POI营业状态](https://lbsyun.baidu.com/faq/api?title=webapi/place-poiStatus)
+相关资料
+[更新日志](https://lbsyun.baidu.com/faq/api?title=webapi/place-update)
+[常见问题](https://lbsyun.baidu.com/faq/search)
+[资源下载](https://lbsyun.baidu.com/faq/api?title=webapi/download)
+[使用指南](https://lbsyun.baidu.com/faq/api?title=webapi/instructions)
+1. 开发文档>
+2. [Web服务API](https://lbsyun.baidu.com/faq/api?title=webapi)>
+3. 地点检索>
+4. 服务功能>
+5. 地点输入提示>
+[Web服务API](https://lbsyun.baidu.com/faq/api?title=webapi)
+[前往示例中心在线体验](https://lbsyun.baidu.com/webapi/demo-center?serviceid=14)
+地点输入提示服务（又名Place Suggestion API）是一类Web API接口服务。
+匹配用户输入内容，提供输入提示功能。常与[地点检索](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi)服务搭配使用。也可作为轻量级地点检索服务单独使用（不支持复杂检索场景）。
+用户可通过该服务，匹配用户输入关键词的地点推荐列表。
+在应用方面，可将地点推荐列表展示给用户，用户可通过点击等交互方式，结合[地点检索](https://lbsyun.baidu.com/faq/api?title=webapi/guide/webservice-placeapi)服务，检索用户点击的POI信息，实现地点详情检索功能。
+通过关键词和检索城市限制，可满足轻量级地点检索需求，获取地点基础数据。
+https://api.map.baidu.com/place/v2/suggestion?query=天安门&region=北京&city_limit=true&output=json&ak=你的ak//GET请求
+支持城市及对应百度编码（[Citycode](https://mapopen-website-wiki.cdn.bcebos.com/static_zip/BaiduMap_cityCode_1102.zip)）。（指定的区域的返回结果加权，可能返回其他城市高权重结果。若要对返回结果区域严格限制，请使用city_limit参数）
+坐标类型： 1（WGS84ll即GPS经纬度） 2（GCJ02ll即国测局经纬度坐标）3（BD09ll即百度经纬度坐标） 4（BD09mc即百度米制坐标） [坐标详细说明](http://lbs.baidu.com/index.php?title=coordinate)
+返回的坐标类型，可选参数，添加后POI返回国测局经纬度坐标若不传该参数，返回结果默认bd09ll（百度经纬度）
+gcj02ll [坐标详细说明](http://lbs.baidu.com/index.php?title=coordinate)
+[sn校验说明](https://lbsyun.baidu.com/faq/api?title=webapi/appendix)
+en

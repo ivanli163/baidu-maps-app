@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百度地图JavaScript API路线规划测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .test-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .test-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #34495e;
+        }
+
+        .control-group input, .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .control-group input:focus, .control-group select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: #27ae60;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .status-display {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .status-display .log {
+            margin-bottom: 5px;
+            padding: 3px 0;
+        }
+
+        .status-display .log.info {
+            color: #2980b9;
+        }
+
+        .status-display .log.success {
+            color: #27ae60;
+        }
+
+        .status-display .log.error {
+            color: #e74c3c;
+        }
+
+        .status-display .log.warning {
+            color: #f39c12;
+        }
+
+        #map-container {
+            width: 100%;
+            height: 500px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .result-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .result-panel.show {
+            display: block;
+        }
+
+        .result-panel h4 {
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=JKB4oKxQjA0gFXPnK3NNfs8tFrN3HmPx"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>🗺️ 百度地图JavaScript API路线规划测试</h1>
+        <p>测试BMap.DrivingRoute功能，验证浏览器端API路线规划能力</p>
+    </div>
+
+    <div class="container">
+        <div class="grid">
+            <div class="left-panel">
+                <div class="test-panel">
+                    <h3>🎮 测试控制</h3>
+
+                    <div class="control-group">
+                        <label for="apiKey">API Key:</label>
+                        <input type="text" id="apiKey" value="JKB4oKxQjA0gFXPnK3NNfs8tFrN3HmPx" placeholder="输入百度地图API Key">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="startCity">起点城市:</label>
+                        <input type="text" id="startCity" value="深圳" placeholder="如：深圳">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="startPoint">起点地址:</label>
+                        <input type="text" id="startPoint" value="深圳北站" placeholder="如：深圳北站">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="endCity">终点城市:</label>
+                        <input type="text" id="endCity" value="深圳" placeholder="如：深圳">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="endPoint">终点地址:</label>
+                        <input type="text" id="endPoint" value="深圳宝安国际机场" placeholder="如：深圳宝安国际机场">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="routePolicy">路线策略:</label>
+                        <select id="routePolicy">
+                            <option value="BMAP_DRIVING_POLICY_LEAST_TIME">最短时间</option>
+                            <option value="BMAP_DRIVING_POLICY_LEAST_DISTANCE">最短距离</option>
+                            <option value="BMAP_DRIVING_POLICY_AVOID_HIGHWAYS">避开高速</option>
+                            <option value="BMAP_DRIVING_POLICY_LEAST_TOLL">少收费</option>
+                        </select>
+                    </div>
+
+                    <button class="btn" onclick="initializeMap()">🔄 初始化地图</button>
+                    <button class="btn btn-success" onclick="testDrivingRoute()" id="routeBtn">🚗 开始路线规划</button>
+                    <button class="btn btn-warning" onclick="clearRoute()">🧹 清除路线</button>
+                </div>
+
+                <div class="test-panel">
+                    <h3>📊 测试日志</h3>
+                    <div class="status-display" id="logContainer">
+                        <div class="log info">等待初始化...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="test-panel">
+                    <h3>🗺️ 地图显示</h3>
+                    <div id="map-container"></div>
+                </div>
+
+                <div class="result-panel" id="resultPanel">
+                    <h4>📈 路线规划结果</h4>
+                    <div id="routeResults"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let map = null;
+        let driving = null;
+        let logContainer = null;
+
+        // 日志函数
+        function log(message, type = 'info') {
+            const logElement = document.createElement('div');
+            logElement.className = `log ${type}`;
+            logElement.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+
+            if (!logContainer) {
+                logContainer = document.getElementById('logContainer');
+            }
+
+            logContainer.appendChild(logElement);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // 初始化地图
+        function initializeMap() {
+            try {
+                log('开始初始化百度地图...', 'info');
+
+                // 检查BMap是否加载
+                if (typeof BMap === 'undefined') {
+                    throw new Error('百度地图API未加载');
+                }
+
+                // 创建地图实例
+                map = new BMap.Map('map-container');
+
+                // 设置地图中心点（深圳）
+                const point = new BMap.Point(114.057868, 22.543099);
+                map.centerAndZoom(point, 12);
+
+                // 添加控件
+                map.addControl(new BMap.NavigationControl());
+                map.addControl(new BMap.ScaleControl());
+                map.addControl(new BMap.OverviewMapControl());
+
+                // 启用滚轮缩放
+                map.enableScrollWheelZoom(true);
+
+                // 创建路线规划实例
+                driving = new BMap.DrivingRoute(map, {
+                    renderOptions: {
+                        map: map,
+                        panel: 'routeResults',
+                        autoViewport: true
+                    },
+                    onSearchComplete: function(results) {
+                        log(`路线规划完成！找到 ${results.getNumPlans()} 条路线`, 'success');
+                        displayRouteResults(results);
+                    },
+                    onMarkersSet: function(pois) {
+                        log(`标记点设置完成，共 ${pois.length} 个点`, 'success');
+                    },
+                    onPolylinesSet: function(lines) {
+                        log(`路线绘制完成，共 ${lines.length} 条线段`, 'success');
+                    },
+                    onInfoHtmlSet: function(poi, html) {
+                        log(`信息窗口设置完成`, 'success');
+                    }
+                });
+
+                log('地图初始化成功！', 'success');
+                document.getElementById('routeBtn').disabled = false;
+
+                // 添加地图点击事件
+                map.addEventListener('click', function(e) {
+                    log(`地图点击坐标: ${e.point.lat}, ${e.point.lng}`, 'info');
+                });
+
+            } catch (error) {
+                log(`地图初始化失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 测试路线规划
+        function testDrivingRoute() {
+            if (!map || !driving) {
+                log('请先初始化地图', 'warning');
+                return;
+            }
+
+            try {
+                const startCity = document.getElementById('startCity').value;
+                const startPoint = document.getElementById('startPoint').value;
+                const endCity = document.getElementById('endCity').value;
+                const endPoint = document.getElementById('endPoint').value;
+                const routePolicy = document.getElementById('routePolicy').value;
+
+                if (!startPoint || !endPoint) {
+                    log('请输入起点和终点地址', 'warning');
+                    return;
+                }
+
+                log(`开始路线规划: ${startCity} ${startPoint} → ${endCity} ${endPoint}`, 'info');
+                log(`路线策略: ${routePolicy}`, 'info');
+
+                // 设置路线策略
+                driving.setPolicy(window[routePolicy]);
+
+                // 清除之前的路线
+                driving.clearResults();
+
+                // 开始路线搜索
+                const start = startPoint;
+                const end = endPoint;
+
+                log('调用BMap.DrivingRoute.search()...', 'info');
+                driving.search(start, end);
+
+                // 设置超时检测
+                setTimeout(() => {
+                    log('路线规划进行中，请稍候...', 'warning');
+                }, 5000);
+
+                setTimeout(() => {
+                    log('路线规划可能需要更长时间，请检查网络连接', 'warning');
+                }, 15000);
+
+            } catch (error) {
+                log(`路线规划失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 显示路线结果
+        function displayRouteResults(results) {
+            const resultPanel = document.getElementById('resultPanel');
+            const routeResults = document.getElementById('routeResults');
+
+            try {
+                if (results.getNumPlans() > 0) {
+                    const plan = results.getPlan(0);
+                    const distance = plan.getDistance();
+                    const duration = plan.getDuration();
+
+                    let html = `
+                        <div class="result-item">
+                            <strong>📏 总距离:</strong> ${(distance / 1000).toFixed(2)} 公里
+                        </div>
+                        <div class="result-item">
+                            <strong>⏱️ 预计时间:</strong> ${Math.round(duration / 60)} 分钟
+                        </div>
+                        <div class="result-item">
+                            <strong>🛣️ 路线段数:</strong> ${plan.getNumRoutes()} 段
+                        </div>
+                    `;
+
+                    // 添加详细信息
+                    if (plan.getNumRoutes() > 0) {
+                        html += '<div class="result-item"><strong>📍 详细路径:</strong><ul>';
+                        for (let i = 0; i < plan.getNumRoutes() && i < 10; i++) {
+                            const route = plan.getRoute(i);
+                            html += `<li>${route.getDescription()}</li>`;
+                        }
+                        html += '</ul></div>';
+                    }
+
+                    routeResults.innerHTML = html;
+                    resultPanel.classList.add('show');
+
+                    log(`路线结果显示完成: 距离${(distance/1000).toFixed(2)}km, 时间${Math.round(duration/60)}分钟`, 'success');
+                } else {
+                    log('未找到可行的路线', 'warning');
+                    routeResults.innerHTML = '<div class="result-item">未找到可行的路线</div>';
+                    resultPanel.classList.add('show');
+                }
+            } catch (error) {
+                log(`显示路线结果失败: ${error.message}`, 'error');
+            }
+        }
+
+        // 清除路线
+        function clearRoute() {
+            if (driving) {
+                driving.clearResults();
+                log('已清除所有路线', 'info');
+                document.getElementById('resultPanel').classList.remove('show');
+            }
+        }
+
+        // 页面加载完成后的初始化
+        window.onload = function() {
+            log('页面加载完成，准备初始化百度地图', 'info');
+
+            // 检查API Key
+            const apiKey = document.getElementById('apiKey').value;
+            if (!apiKey) {
+                log('⚠️ 请输入有效的百度地图API Key', 'warning');
+                return;
+            }
+
+            // 延迟初始化，确保API完全加载
+            setTimeout(() => {
+                initializeMap();
+            }, 1000);
+        };
+
+        // 监听API Key变化
+        document.getElementById('apiKey').addEventListener('change', function() {
+            const newKey = this.value;
+            log(`API Key已更新: ${newKey.substring(0, 10)}...`, 'info');
+            // 这里可以重新加载地图API
+        });
+    </script>
+</body>
+</html>
